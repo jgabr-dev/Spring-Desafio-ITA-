@@ -17,12 +17,11 @@ import com.desafio.itau.model.Transaction;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/transactions") // Define o caminho base da API: /transactions
+@RequestMapping("/transactions") 
 public class TransactionController {
 
     private final TransactionService transactionService;
 
-    // Injeção de dependência via construtor
     public TransactionController(TransactionService transactionService) {
         this.transactionService = transactionService;
     }

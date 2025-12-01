@@ -2,8 +2,6 @@ package com.desafio.itau.DTOs;
 
 import java.time.OffsetDateTime;
 
-import javax.sql.rowset.spi.TransactionalWriter;
-
 import jakarta.validation.constraints.NotNull;
 
 public class TransactionRequest {

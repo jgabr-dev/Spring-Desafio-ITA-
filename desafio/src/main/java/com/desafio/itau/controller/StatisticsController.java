@@ -22,13 +22,10 @@ public StatisticsController(TransactionService transactionService){
 @GetMapping
     public ResponseEntity<Statistics> getStatistics() {
 
-        // 1. Calcula as estatísticas no Service
         DoubleSummaryStatistics stats = transactionService.getStatistics();
 
-        // 2. Converte o resultado para o DTO de resposta
         Statistics response = new Statistics(stats);
 
-        // Retorna 200 OK com o corpo JSON
         return ResponseEntity.ok(response);
     }
 }

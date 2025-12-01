@@ -24,7 +24,7 @@ public void clearTransactions() {
         OffsetDateTime cutoffTime = OffsetDateTime.now().minusSeconds(TIME_WINDOW_SECONDS);
 
         return transactions.stream()
-                //.filter(t -> t.getDataHora().isAfter(cutoffTime)) // Filtra apenas transações dos últimos 60 segundos
+                .filter(t -> t.getDataHora().isAfter(cutoffTime)) // Filtra apenas transações dos últimos 60 segundos
                 .mapToDouble(Transaction::getValor) // Mapeia a Stream para uma Stream de Double (os valores da transação)
                 .summaryStatistics(); // Calcula as 5 estatísticas (count, sum, avg, min, max) de uma vez
     }
